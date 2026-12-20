@@ -26,7 +26,7 @@ dialog{border:0;border-radius:20px;padding:26px;max-width:420px;font-family:syst
 @keyframes fly{0%{transform:scale(1)}40%{transform:scale(1.04) rotate(-.4deg)}100%{transform:scale(1)}}
 .cart.bump{animation:fly .45s ease}
 </style></head><body>
-<header><div><h1>Titip<em>Dulu</em> Agentic</h1><p class="sub">Satu permintaan makan malam, agen membandingkan tiga dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.</p></div>
+<header><div><h1>Titip<em>Dulu</em> Agentic</h1><p class="sub">Satu permintaan makan malam, agen membandingkan empat dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.</p></div>
 <span class="badge">Open Agentic Web · manifest + network JSON + consent + BYOK opsional</span> <button class="ghost" id="lang" style="padding:8px 14px">EN</button> <button class="ghost" id="dark" style="padding:8px 14px" aria-label="Mode gelap">Gelap</button></header>
 <div class="hero-art" aria-hidden="true"></div>
 <main>
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:20px;padding:26px;max-width:420px;font-family:syst
 <div style="margin-top:14px;font-size:13px"><b>Situs peer:</b><br>
 <a href="peers/dapur-sari/">Dapur Sari</a> · <a href="peers/warung-bimo/">Warung Bimo</a> · <a href="peers/rumah-laras/">Rumah Laras</a> · <a href="peers/warung-tini/">Warung Tini</a></div></aside>
 </main>
-<dialog id="consent"><h3>Consent hubungi peer?</h3><p>Agen akan memuat agent network dari 3 situs dapur peer di browser kamu: Dapur Sari, Warung Bimo, Rumah Laras, Warung Tini. Kunci API kamu tidak dikirim ke peer.</p>
+<dialog id="consent"><h3>Consent hubungi peer?</h3><p>Agen akan memuat agent network dari 4 situs dapur peer di browser kamu: Dapur Sari, Warung Bimo, Rumah Laras, Warung Tini. Kunci API kamu tidak dikirim ke peer.</p>
 <button id="yes">Izinkan, muat peer</button> <button class="ghost" id="no">Batal</button></dialog>
 <dialog id="done"><h3>Order demo tercatat</h3><p id="receipt"></p><button onclick="this.closest('dialog').close()">Tutup</button></dialog>
 <script>
@@ -76,7 +76,7 @@ en:{steps:['Ask consent','Load 4 peers','Compare menus','Build cart','User confi
 function renderSteps(active){document.getElementById('steps').innerHTML=T[lang].steps.map((x,i)=>'<li style="padding:7px 12px;border-radius:999px;border:1px solid #d8b98a;background:'+(i<=active?'#b45309':'#fff')+';color:'+(i<=active?'#fff':'#6b4a2f')+';transition:all .4s">'+(i+1)+'. '+x+'</li>').join('')}
 renderSteps(-1);
 document.getElementById('lang').onclick=e=>{lang=lang==='id'?'en':'id';e.target.textContent=lang==='id'?'EN':'ID';
- document.querySelector('.sub').textContent=lang==='en'?'One dinner request. The agent compares three home-kitchen peers and builds one cross-kitchen cart. You stay in control.':'Satu permintaan makan malam, agen membandingkan tiga dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.';
+ document.querySelector('.sub').textContent=lang==='en'?'One dinner request. The agent compares four home-kitchen peers and builds one cross-kitchen cart. You stay in control.':'Satu permintaan makan malam, agen membandingkan empat dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.';
  document.getElementById('go').textContent=lang==='en'?'Ask the agent to compare':'Minta agen bandingkan';
  document.getElementById('confirm').textContent=lang==='en'?'Confirm demo order':'Konfirmasi order demo';
  document.getElementById('budget-label').firstChild.textContent=lang==='en'?'Budget ':'Budget ';
