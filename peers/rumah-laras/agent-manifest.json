@@ -1,0 +1,1 @@
+{"networks":[{"front_man":"laras_agent","hocon":"rumah_laras.network.json","name":"rumah_laras"}],"peer_policy":{"contact":"consent-required"},"site":"Rumah Laras"}

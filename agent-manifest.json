@@ -1,0 +1,1 @@
+{"networks":[{"front_man":"titip_agent","hocon":"titipdulu.network.json","name":"titipdulu"}],"peer_policy":{"contact":"consent-required","peers":["peers/dapur-sari","peers/warung-bimo","peers/rumah-laras"]},"site":"TitipDulu"}

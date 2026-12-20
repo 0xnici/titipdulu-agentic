@@ -1,0 +1,1 @@
+{"networks":[{"front_man":"bimo_agent","hocon":"warung_bimo.network.json","name":"warung_bimo"}],"peer_policy":{"contact":"consent-required"},"site":"Warung Bimo"}

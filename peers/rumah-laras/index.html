@@ -1,0 +1,12 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rumah Laras — agentic site</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#fff7ea;color:#2b1a10}main{max-width:760px;margin:auto;padding:48px 5vw}h1{font-size:52px;margin:0;color:#0f766e}.badge{font-family:system-ui;font-size:12px;border:1px solid #d8b98a;border-radius:999px;padding:6px 12px;background:#fff}.card{background:#fff;border:1px solid #ecd9b8;border-radius:18px;padding:18px;margin-top:18px;font-family:system-ui}.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed #ecd9b8}code{background:#2b1a10;color:#ffd9a0;padding:2px 7px;border-radius:6px}</style></head>
+<body><main><span class="badge">Open agentic website · peer TitipDulu</span><h1>Rumah Laras</h1><p>Menu sehat kukus dan sup ringan.</p>
+<div class="card"><b>Agent network publik situs ini</b><p>Manifest: <code>agent-manifest.json</code></p><p id="net">Memuat manifest…</p><div id="menu"></div></div>
+<p style="font-family:system-ui;font-size:13px;color:#97754d">Situs lain dapat memuat network ini di browser pengunjung sesudah consent. Kunci API pengunjung tidak pernah dikirim ke situs ini.</p></main>
+<script>
+fetch('agent-manifest.json').then(r=>r.json()).then(async m=>{
+ const n=m.networks[0];document.getElementById('net').innerHTML='Network <code>'+n.name+'</code> · front agent <code>'+n.front_man+'</code> · definisi <code>'+n.hocon+'</code>';
+ const d=await (await fetch(n.hocon)).json();
+ document.getElementById('menu').innerHTML=d.menu.map(x=>'<div class="row"><span>'+x.item+'</span><b>Rp'+x.price.toLocaleString('id-ID')+(x.slots?' · sisa '+x.slots:' · HABIS')+'</b></div>').join('');
+});
+</script></body></html>

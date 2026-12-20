@@ -1,0 +1,1 @@
+{"site": "Warung Tini", "networks": [{"name": "warung_tini", "front_man": "tini_agent", "hocon": "warung_tini.network.json"}], "peer_policy": {"contact": "consent-required"}}

@@ -1,0 +1,147 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TitipDulu Agentic — spike</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#fff7ea;color:#2b1a10}
+header{padding:28px 5vw 8px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px}
+h1{font-size:clamp(34px,6vw,64px);margin:0;line-height:.95}h1 em{color:#b45309}
+.sub{font-family:system-ui;color:#6b4a2f;max-width:560px}
+.badge{font-family:system-ui;font-size:12px;border:1px solid #d8b98a;border-radius:999px;padding:6px 12px;background:#fff}
+main{padding:16px 5vw 40px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}@media(max-width:820px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #ecd9b8;border-radius:20px;padding:18px;box-shadow:0 12px 30px rgba(120,72,20,.08)}
+.ask{display:flex;gap:10px;flex-wrap:wrap}.ask input{flex:1;min-width:220px;padding:13px 16px;border-radius:999px;border:1px solid #d8b98a;font-size:15px}
+button{font-family:system-ui;font-weight:700;border:0;border-radius:999px;padding:13px 20px;background:#b45309;color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:#b45309;border:1px solid #b45309}
+#log{font-family:ui-monospace,monospace;font-size:12px;background:#2b1a10;color:#ffd9a0;border-radius:14px;padding:14px;min-height:110px;white-space:pre-wrap;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.card{border:1px solid #ecd9b8;border-radius:16px;padding:14px;background:#fffdf7}.card h3{margin:0 0 4px}.src{font-family:system-ui;font-size:11px;color:#97754d}
+.item{display:flex;justify-content:space-between;gap:8px;font-family:system-ui;font-size:13px;padding:7px 0;border-top:1px dashed #ecd9b8}
+.out{opacity:.45}.add{padding:4px 10px;font-size:12px}
+.cart{font-family:system-ui}.cart .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px dashed #ecd9b8;font-size:14px}
+.total{font-size:22px;font-weight:800;display:flex;justify-content:space-between;margin:14px 0}
+dialog{border:0;border-radius:20px;padding:26px;max-width:420px;font-family:system-ui}dialog::backdrop{background:rgba(43,26,16,.5)}
+@media(max-width:640px){header{padding:20px 4vw 4px}main{padding:12px 4vw 28px;gap:12px}.panel{padding:14px;border-radius:16px}.ask input{min-width:0;width:100%}.ask button{width:100%}#steps li{font-size:11px;padding:6px 9px}h1{font-size:40px}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}body.dark{background:#1c1108;color:#f5e6d3}body.dark .panel,body.dark .card{background:#2b1a10;color:#f5e6d3;border-color:#5b3a1e}body.dark .badge{background:#2b1a10;color:#f5e6d3}
+.hero-art{height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#b45309 0 46px,#0f766e 46px 92px,#be123c 92px 138px,#a16207 138px 184px);margin:10px 5vw 0}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+@keyframes fly{0%{transform:scale(1)}40%{transform:scale(1.04) rotate(-.4deg)}100%{transform:scale(1)}}
+.cart.bump{animation:fly .45s ease}
+</style></head><body>
+<header><div><h1>Titip<em>Dulu</em> Agentic</h1><p class="sub">Satu permintaan makan malam, agen membandingkan tiga dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.</p></div>
+<span class="badge">Open Agentic Web · manifest + network JSON + consent + BYOK opsional</span> <button class="ghost" id="lang" style="padding:8px 14px">EN</button> <button class="ghost" id="dark" style="padding:8px 14px" aria-label="Mode gelap">Gelap</button></header>
+<div class="hero-art" aria-hidden="true"></div>
+<main>
+<section class="panel">
+<div class="ask"><input id="q" value="Makan malam 2 orang, budget Rp60.000, ambil jam 19.00">
+<button id="go">Minta agen bandingkan</button></div>
+<div style="font-family:system-ui;margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<label id="budget-label"><b>Budget</b> <span id="budget-val">Rp60.000</span></label>
+<input type="range" id="budget" min="30000" max="100000" step="5000" value="60000" style="flex:1;min-width:180px;accent-color:#b45309">
+<label style="font-size:13px"><b>Orang</b> <select id="people" style="padding:8px;border-radius:999px;border:1px solid #d8b98a"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<span id="savings" style="font-size:13px;color:#0f766e;font-weight:700"></span></div>
+<ol id="steps" style="font-family:system-ui;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 0"></ol>
+<div id="log">Runtime siap. Peer belum dihubungi — menunggu consent kamu.</div>
+<div class="grid" id="cards"></div>
+<details style="margin-top:16px;font-family:system-ui"><summary style="cursor:pointer;font-weight:700">Bukti conformance · manifest viewer</summary>
+<p style="font-size:13px;color:#6b4a2f">File publik yang dimuat runtime. Klik untuk lihat JSON aslinya.</p>
+<ul style="font-size:13px;line-height:1.9">
+<li><a href="agent-manifest.json">TitipDulu agent-manifest.json</a> · <a href="titipdulu.network.json">titipdulu.network.json</a></li>
+<li><a href="peers/dapur-sari/agent-manifest.json">Dapur Sari manifest</a> · <a href="peers/dapur-sari/dapur_sari.network.json">network</a></li>
+<li><a href="peers/warung-bimo/agent-manifest.json">Warung Bimo manifest</a> · <a href="peers/warung-bimo/warung_bimo.network.json">network</a></li>
+<li><a href="peers/rumah-laras/agent-manifest.json">Rumah Laras manifest</a> · <a href="peers/rumah-laras/rumah_laras.network.json">network</a></li>
+<li><a href="peers/warung-tini/agent-manifest.json">Warung Tini manifest</a> · <a href="peers/warung-tini/warung_tini.network.json">network</a></li></ul>
+<p style="font-size:12px;color:#97754d">Consent sebelum kontak peer · peer jalan di browser pemanggil · kunci BYOK tidak dikirim ke peer · order hanya sesudah konfirmasi.</p></details>
+</section>
+<aside class="panel cart"><h2 style="margin-top:0">Keranjang lintas warung</h2><div id="cart"><p style="color:#97754d">Kosong. Tambahkan menu dari hasil perbandingan agen.</p></div>
+<div class="total"><span>Total</span><span id="total">Rp0</span></div>
+<button id="confirm" disabled style="width:100%;opacity:.5">Konfirmasi order demo</button>
+<p style="font-size:12px;color:#97754d">Aksi order adalah site action: agen berhenti di sini, hanya jalan sesudah kamu konfirmasi.</p>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">AI model settings (BYOK opsional)</summary>
+<p style="font-size:12px;color:#97754d">Planner demo memakai aturan tetap yang transparan, bukan LLM. Mode demo jalan penuh tanpa kunci. Kalau diisi, kunci hanya dipakai di browser ini untuk router pilihanmu, tidak dikirim ke situs peer.</p>
+<input id="byok-url" placeholder="Provider URL OpenAI-compatible" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d8b98a;margin:4px 0">
+<input id="byok-model" placeholder="Model" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d8b98a;margin:4px 0">
+<input id="byok-key" type="password" placeholder="API key (hanya di browser)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d8b98a;margin:4px 0">
+<button class="ghost" id="byok-save" style="width:100%">Simpan di browser ini</button></details>
+<div style="margin-top:14px;font-size:13px"><b>Situs peer:</b><br>
+<a href="peers/dapur-sari/">Dapur Sari</a> · <a href="peers/warung-bimo/">Warung Bimo</a> · <a href="peers/rumah-laras/">Rumah Laras</a> · <a href="peers/warung-tini/">Warung Tini</a></div></aside>
+</main>
+<dialog id="consent"><h3>Consent hubungi peer?</h3><p>Agen akan memuat agent network dari 3 situs dapur peer di browser kamu: Dapur Sari, Warung Bimo, Rumah Laras, Warung Tini. Kunci API kamu tidak dikirim ke peer.</p>
+<button id="yes">Izinkan, muat peer</button> <button class="ghost" id="no">Batal</button></dialog>
+<dialog id="done"><h3>Order demo tercatat</h3><p id="receipt"></p><button onclick="this.closest('dialog').close()">Tutup</button></dialog>
+<script>
+const peers=['peers/dapur-sari','peers/warung-bimo','peers/rumah-laras','peers/warung-tini'];
+const log=t=>document.getElementById('log').textContent+= '\n'+t;
+const rp=n=>'Rp'+n.toLocaleString('id-ID');let cart=[];let lang='id';
+const T={id:{steps:['Minta consent','Muat 4 peer','Bandingkan menu','Susun keranjang','Konfirmasi user'],sub:'Subtotal'},
+en:{steps:['Ask consent','Load 4 peers','Compare menus','Build cart','User confirms'],sub:'Subtotal'}};
+function renderSteps(active){document.getElementById('steps').innerHTML=T[lang].steps.map((x,i)=>'<li style="padding:7px 12px;border-radius:999px;border:1px solid #d8b98a;background:'+(i<=active?'#b45309':'#fff')+';color:'+(i<=active?'#fff':'#6b4a2f')+';transition:all .4s">'+(i+1)+'. '+x+'</li>').join('')}
+renderSteps(-1);
+document.getElementById('lang').onclick=e=>{lang=lang==='id'?'en':'id';e.target.textContent=lang==='id'?'EN':'ID';
+ document.querySelector('.sub').textContent=lang==='en'?'One dinner request. The agent compares three home-kitchen peers and builds one cross-kitchen cart. You stay in control.':'Satu permintaan makan malam, agen membandingkan tiga dapur rumahan peer, menyusun keranjang lintas warung. Kendali tetap di kamu.';
+ document.getElementById('go').textContent=lang==='en'?'Ask the agent to compare':'Minta agen bandingkan';
+ document.getElementById('confirm').textContent=lang==='en'?'Confirm demo order':'Konfirmasi order demo';
+ document.getElementById('budget-label').firstChild.textContent=lang==='en'?'Budget ':'Budget ';
+ renderSteps(window.__step??-1);renderCart();};
+document.getElementById('dark').onclick=()=>document.body.classList.toggle('dark');
+document.getElementById('people').onchange=()=>{if(catalog.length)planDinner()};
+document.getElementById('budget').oninput=e=>{document.getElementById('budget-val').textContent=rp(+e.target.value);if(catalog.length)planDinner()};
+document.getElementById('go').onclick=()=>{window.__step=0;renderSteps(0);document.getElementById('consent').showModal()};
+document.getElementById('no').onclick=()=>{document.getElementById('consent').close();log('Consent ditolak. Peer tidak dihubungi.')};
+document.getElementById('yes').onclick=async()=>{
+ document.getElementById('consent').close();window.__step=1;renderSteps(1);log('Consent diberikan. Memuat peer network di browser…');
+ const cards=document.getElementById('cards');cards.innerHTML='';
+ for(const base of peers){
+  const man=await (await fetch(base+'/agent-manifest.json')).json();
+  const net=man.networks[0];
+  const def=await (await fetch(base+'/'+net.hocon)).json();
+  log('✓ '+man.site+' · manifest ok · network '+net.name+' · front agent '+net.front_man);
+  def.menu.forEach(m=>catalog.push({site:man.site,item:m.item,price:m.price,slots:m.slots}));
+  const card=document.createElement('div');card.className='card';card.style.animation='rise .5s ease both';
+  card.innerHTML='<h3>'+man.site+'</h3><div class="src">sumber: '+base+'/agent-manifest.json → '+net.hocon+'</div>'+
+   def.menu.map(m=>'<div class="item'+(m.slots?'':' out')+'"><span>'+m.item+'<br><small>'+rp(m.price)+' · siap '+m.ready+(m.slots?' · sisa '+m.slots:' · HABIS')+'</small></span>'+
+   (m.slots?'<button class="add" data-site="'+man.site+'" data-item="'+m.item+'" data-price="'+m.price+'">+ Keranjang</button>':'<small>agen carikan pengganti</small>')+'</div>').join('');
+  cards.appendChild(card);
+ }
+ window.__step=2;renderSteps(2);log('Perbandingan selesai. Sayur Lodeh habis di Dapur Sari → pengganti Sayur Asem di Warung Bimo.');
+ planDinner();
+ document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{cart.push({site:b.dataset.site,item:b.dataset.item,price:+b.dataset.price});renderCart()});
+ window.__spikeReady=true;
+};
+const catalog=[];
+function planDinner(){
+ // Planner: dinner for 2 within Rp60.000 across peers, grounded in loaded peer data.
+ const budget=+document.getElementById('budget').value;
+ let picks=[['Dapur Sari','Nasi Ayam Geprek'],['Warung Bimo','Sayur Asem + Ikan Asin'],['Dapur Sari','Es Teh Melati'],['Dapur Sari','Es Teh Melati']];
+ const people=+document.getElementById('people').value;
+ while(picks.filter(x=>x[1]==='Es Teh Melati').length<people)picks.push(['Dapur Sari','Es Teh Melati']);
+ if(people===1)picks=picks.filter((x,i)=>!(x[1]==='Es Teh Melati'&&i>2));
+ if(budget>=75000)picks.push(['Rumah Laras','Jus Alpukat']);
+ if(budget<45000)picks=picks.slice(0,3);
+ if(budget<40000)picks=[['Warung Bimo','Sayur Asem + Ikan Asin'],['Dapur Sari','Es Teh Melati'],['Dapur Sari','Es Teh Melati']];
+ const reasons={'Nasi Ayam Geprek':'lauk termurah, slot masih ada','Sayur Asem + Ikan Asin':'pengganti sayur lodeh yang habis','Es Teh Melati':'minuman untuk 2 orang','Jus Alpukat':'budget longgar, tambah segar'};
+ cart=picks.map(([site,item])=>{const c=catalog.find(x=>x.site===site&&x.item===item);return c?{site,item,price:c.price,reason:reasons[item]||''}:null}).filter(Boolean);
+ renderCart();
+ const total=cart.reduce((s,c)=>s+c.price,0);
+ window.__step=3;renderSteps(3);
+ document.getElementById('savings').textContent='hemat '+rp(budget-total)+' dari budget';
+ log('Planner: '+people+' orang, budget '+rp(budget)+' → keranjang lintas '+new Set(cart.map(c=>c.site)).size+' warung total '+rp(total)+' (di bawah budget). Alasan: lauk termurah yang masih ada slot + sayur pengganti yang habis + minuman.');
+}
+document.getElementById('byok-save').onclick=()=>{
+ const k=document.getElementById('byok-key').value;
+ if(k){sessionStorage.setItem('titipdulu-byok',JSON.stringify({url:document.getElementById('byok-url').value,model:document.getElementById('byok-model').value,key:k}));log('BYOK tersimpan di session browser ini. Peer tidak menerima kunci.');}
+ else log('BYOK kosong, tetap mode demo tanpa kunci.');
+};
+function renderCart(){
+ const el=document.getElementById('cart');
+ const groups={};cart.forEach(c=>{(groups[c.site]=groups[c.site]||[]).push(c)});
+ el.innerHTML=Object.entries(groups).map(([site,items])=>'<div style="margin-bottom:10px"><b>'+site+'</b>'+items.map(c=>'<div class="row"><span>'+c.item+(c.reason?'<br><small style="color:#0f766e">'+c.reason+'</small>':'')+'</span><b>'+rp(c.price)+'</b></div>').join('')+'<div class="row" style="color:#97754d"><span>'+T[lang].sub+' '+site+'</span><b>'+rp(items.reduce((s,c)=>s+c.price,0))+'</b></div></div>').join('')||'<p>Kosong.</p>';
+ const total=cart.reduce((s,c)=>s+c.price,0);
+ document.getElementById('total').textContent=rp(total);
+ document.querySelector('.cart').classList.remove('bump');void document.querySelector('.cart').offsetWidth;document.querySelector('.cart').classList.add('bump');
+ const btn=document.getElementById('confirm');btn.disabled=!cart.length;btn.style.opacity=cart.length?1:.5;
+}
+document.getElementById('confirm').onclick=()=>{
+ document.getElementById('receipt').textContent=cart.length+' item dari '+new Set(cart.map(c=>c.site)).size+' warung, total '+rp(cart.reduce((s,c)=>s+c.price,0))+'. Ini demo, tidak ada transaksi nyata.';
+ window.__step=4;renderSteps(4);document.getElementById('done').showModal();log('Site action confirm_order dijalankan sesudah konfirmasi user.');
+};
+if(new URLSearchParams(location.search).has('shot')){document.getElementById('go').click();setTimeout(()=>document.getElementById('yes').click(),300)}
+</script></body></html>

@@ -1,0 +1,1 @@
+{"networks":[{"front_man":"sari_agent","hocon":"dapur_sari.network.json","name":"dapur_sari"}],"peer_policy":{"contact":"consent-required"},"site":"Dapur Sari"}
