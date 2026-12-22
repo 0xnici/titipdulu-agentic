@@ -140,12 +140,12 @@ button.add{align-self:center;height:auto;min-height:27px;padding:5px 8px!importa
 <div class="hero-art" aria-hidden="true"></div>
 <main>
 <section class="panel">
-<div class="ask"><input id="q" data-agent-check="input" aria-label="Ask the TitipDulu agent" value="Dinner for 2, budget Rp60,000, pickup 19.00">
+<div class="ask"><input id="q" data-agent-check="input" aria-label="Ask the TitipDulu agent" value="Dinner for 2, budget $4.00, pickup 19.00">
 <button id="go" data-agent-check="send">Ask the agent to compare</button></div>
 <div style="font-family:system-ui;margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="manifest-label" style="font-size:13px;font-weight:700">Agent manifest:</span><code id="manifest-url" style="font-size:12px;background:#fff7ea;border:1px solid #ecd9b8;border-radius:8px;padding:7px 10px;word-break:break-all">https://0xnici.github.io/titipdulu-agentic/agent-manifest.json</code><button class="ghost" id="copy-manifest" style="padding:7px 14px;font-size:13px">Copy</button><span id="copy-state" style="font-size:12px;color:#0f766e"></span></div>
 <div style="font-family:system-ui;margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-<label id="budget-label"><b>Budget</b> <span id="budget-val">Rp60.000</span></label>
-<input type="range" id="budget" min="30000" max="100000" step="5000" value="60000" style="flex:1;min-width:180px;accent-color:#b45309">
+<label id="budget-label"><b>Budget</b> <span id="budget-val">$4.00</span></label>
+<input type="range" id="budget" min="2" max="8" step="0.5" value="4" style="flex:1;min-width:180px;accent-color:#b45309">
 <label style="font-size:13px"><b id="people-label">People</b> <select id="people" style="padding:8px;border-radius:999px;border:1px solid #d8b98a"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
 <span id="savings" style="font-size:13px;color:#0f766e;font-weight:700"></span></div>
 <ol id="steps" style="font-family:system-ui;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 0"></ol>
@@ -163,8 +163,8 @@ button.add{align-self:center;height:auto;min-height:27px;padding:5px 8px!importa
 <p style="font-size:12px;color:#97754d" id="conf-note">Consent before peer contact · peers run in the caller browser · BYOK key never sent to peers · ordering only after confirmation.</p></details>
 </section>
 <aside class="panel cart"><div class="cart-head"><h2 style="margin:0" id="cart-title">Cross-kitchen cart</h2><span class="cart-count" id="cart-count">0 items</span></div><div id="cart" style="margin-top:12px"><p style="color:#97754d" id="cart-empty">Empty. Add items from the agent comparison.</p></div>
-<div class="budget-meter"><div class="budget-meter-label"><span id="budget-meter-label">Budget used</span><span id="budget-meter-value">Rp0 / Rp60.000</span></div><div class="budget-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-track"><div class="budget-fill" id="budget-fill"></div></div></div>
-<div class="total"><span>Total</span><span id="total">Rp0</span></div>
+<div class="budget-meter"><div class="budget-meter-label"><span id="budget-meter-label">Budget used</span><span id="budget-meter-value">$0.00 / $4.00</span></div><div class="budget-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-track"><div class="budget-fill" id="budget-fill"></div></div></div>
+<div class="total"><span>Total</span><span id="total">$0.00</span></div>
 <button id="confirm" disabled style="width:100%;opacity:.5">Confirm demo order</button>
 <p style="font-size:12px;color:#97754d" id="confirm-note">Ordering is a site action: the agent stops here and runs it only after you confirm.</p>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">AI model settings (optional BYOK)</summary>
@@ -185,7 +185,7 @@ button.add{align-self:center;height:auto;min-height:27px;padding:5px 8px!importa
 <script>
 const peers=['peers/dapur-sari','peers/warung-bimo','peers/rumah-laras','peers/warung-tini'];
 const log=t=>document.getElementById('log').textContent+= '\n'+t;
-const rp=n=>'Rp'+n.toLocaleString('id-ID');let cart=[];let lang='en';
+const rp=n=>'$'+Number(n).toFixed(2);let cart=[];let lang='en';
 const T={
 en:{steps:['Ask consent','Load 4 peers','Compare menus','Build cart','User confirms'],sub:'Subtotal',
  subText:'One dinner request. The agent compares four home-kitchen peers and builds one cross-kitchen cart. You stay in control.',
@@ -263,7 +263,7 @@ function planDinner(){
  for(let i=0;i<people;i++)picks.push(mains[i%mains.length]);
  picks.push(['Warung Bimo','Sayur Asem + Ikan Asin']);
  for(let i=0;i<people;i++)picks.push(['Dapur Sari','Es Teh Melati']);
- if(budget>=85000)picks.push(['Rumah Laras','Jus Alpukat']);
+ if(budget>=5)picks.push(['Rumah Laras','Jus Alpukat']);
  const totalOf=ps=>ps.reduce((sum,[site,item])=>{const c=find(site,item);return sum+(c?c.price:0)},0);
  while(totalOf(picks)>budget&&picks.filter(x=>x[1]==='Es Teh Melati').length>1)picks.splice(picks.map(x=>x[1]).lastIndexOf('Es Teh Melati'),1);
  if(totalOf(picks)>budget)picks=picks.filter(x=>x[1]!=='Sayur Asem + Ikan Asin');

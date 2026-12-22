@@ -7,6 +7,6 @@
 fetch('agent-manifest.json').then(r=>r.json()).then(async m=>{
  const n=m.networks[0];document.getElementById('net').innerHTML='Network <code>'+n.name+'</code> · front agent <code>'+n.front_man+'</code> · definisi <code>'+n.hocon+'</code>';
  const d=await (await fetch(n.hocon)).json();
- document.getElementById('menu').innerHTML=d.menu.map(x=>'<div class="row"><span>'+x.item+'</span><b>Rp'+x.price.toLocaleString('id-ID')+(x.slots?' · sisa '+x.slots:' · HABIS')+'</b></div>').join('');
+ document.getElementById('menu').innerHTML=d.menu.map(x=>'<div class="row"><span>'+x.item+'</span><b>$'+x.price.toFixed(2)+(x.slots?' · left '+x.slots:' · SOLD OUT')+'</b></div>').join('');
 });
 </script></body></html>
