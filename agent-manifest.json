@@ -15,5 +15,18 @@
       "peers/warung-tini"
     ]
   },
-  "site": "TitipDulu"
+  "site": "TitipDulu",
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://0xnici.github.io"
+  ],
+  "actions": {
+    "agentTools": [
+      "get_cart_state",
+      "confirm_order"
+    ]
+  }
 }
