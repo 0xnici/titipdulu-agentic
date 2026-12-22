@@ -1,35 +1,48 @@
 # TitipDulu Agentic
 
-Agen belanja lokal yang mengoordinasikan beberapa dapur rumahan dengan izin
-pengguna, dan tetap berfungsi penuh tanpa API key.
+One dinner request, four home kitchens, one cross-kitchen cart, with your
+consent. Live site: https://0xnici.github.io/titipdulu-agentic/
 
-Satu permintaan makan malam berubah menjadi keranjang lintas warung: agen
-memuat agent network tiga situs peer di browser pengunjung sesudah consent,
-membandingkan menu/harga/slot dari data peer, menyusun keranjang dalam budget,
-lalu berhenti di konfirmasi sebelum site action order demo.
+Agent manifest (copy this):
+https://0xnici.github.io/titipdulu-agentic/agent-manifest.json
 
-## Struktur
+Demo video: https://youtu.be/MZw4-QQHPrY
+Devpost submission: https://devpost.com/software/titipdulu-agentic
 
-- `index.html` — situs utama + runtime browser + planner + keranjang + BYOK opsional
-- `agent-manifest.json`, `titipdulu.network.json` — network publik TitipDulu
-- `peers/dapur-sari/`, `peers/warung-bimo/`, `peers/rumah-laras/` — tiga situs
-  peer, masing-masing halaman sendiri + `agent-manifest.json` + network JSON
+TitipDulu is a local shopping agent that coordinates four home kitchens
+with the user's permission and works fully without an API key. After
+explicit consent, the browser runtime loads the agent networks of four
+peer kitchen sites, compares menus, prices, remaining slots, and ready
+times from peer data, builds one cart inside the budget with a reason per
+item and a subtotal per kitchen, and stops at confirmation before the
+demo order site action.
 
-## Jalan lokal
+## Structure
 
-Sajikan folder ini dengan static server apa pun, buka `index.html`, klik
-"Minta agen bandingkan", beri consent, peer dimuat, planner menyusun keranjang,
-konfirmasi order demo.
+- `index.html`: main site, browser runtime, planner, cart, optional BYOK
+- `agent-manifest.json`, `titipdulu.network.json`: public TitipDulu network
+- `peers/dapur-sari/`, `peers/warung-bimo/`, `peers/rumah-laras/`,
+  `peers/warung-tini/`: four peer sites, each with its own page,
+  `agent-manifest.json`, and network JSON
 
-## Conformance MVP 0.3
+## Run locally
 
-- [x] Manifest publik menamai network, front agent, lokasi definisi
-- [x] Network definition JSON data-only, instruksi publik
-- [x] Runtime browser memuat peer sesudah consent eksplisit
-- [x] Peer berjalan di browser pemanggil, kunci BYOK tidak dikirim ke peer
-- [x] Site action order hanya sesudah konfirmasi user
-- [x] Mode demo penuh tanpa kunci; BYOK OpenAI-compatible opsional
-- [ ] Hosting HTTPS publik + CORS header (tahap deploy, menunggu ACC)
-- [ ] Video demo <2 menit penjelasan manusia (tahap submit, menunggu ACC)
+Serve this folder with any static server, open `index.html`, click
+"Ask the agent to compare", give consent, peers load, the planner builds
+the cart, then confirm the demo order.
 
-Planner demo memakai aturan tetap yang transparan, bukan LLM; BYOK adalah jalur opsional untuk model pilihan pengunjung. Data menu adalah data demo milik proyek ini. Tidak ada transaksi nyata.
+## Conformance
+
+- [x] Public manifest naming the network, front agent, and definition
+- [x] Data-only network definition JSON with public instructions
+- [x] Browser runtime loads peers only after explicit consent
+- [x] Peers run in the caller browser; a BYOK key is never sent to peers
+- [x] Order site action runs only after explicit user confirmation,
+      with a summary dialog and a cancel option
+- [x] Full demo mode without a key; optional OpenAI-compatible BYOK
+- [x] Public HTTPS hosting with CORS-enabled artifacts
+- [x] Demo video under 2 minutes with English captions
+
+Honest labels: the built-in demo planner uses transparent fixed rules,
+not an LLM. BYOK is an optional path for a visitor's own model. Menu data
+is demo data owned by this project. No real transaction takes place.
